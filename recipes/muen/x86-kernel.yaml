@@ -6,8 +6,8 @@ metaEnvironment:
 checkoutSCM:
   scm: git
   url: ${MUEN_X86_KNL_URL:-https://git.codelabs.ch/muen.git}
-  branch: ${MUEN_X86_KNL_BRANCH:-main}
-  commit: ${MUEN_X86_KNL_COMMIT:-639adb02c0a1d9579acdc2fdbc480c8c9356e7eb}
+  branch: ${MUEN_X86_KNL_BRANCH:-unify-scheduler}
+  commit: ${MUEN_X86_KNL_COMMIT:-ae6bc3a778e88fd7283519189d49aa82dfb2cede}
 
 depends:
   - environment:

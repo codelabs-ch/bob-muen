@@ -4,8 +4,8 @@ metaEnvironment:
 checkoutSCM:
   scm: git
   url: ${MUEN_TOOLS_URL:-https://git.codelabs.ch/muen/tools.git}
-  branch: ${MUEN_TOOLS_BRANCH:-main}
-  commit: ${MUEN_TOOLS_COMMIT:-6e43754aa9ccf66697a92fd4313ba68e332489cc}
+  branch: ${MUEN_TOOLS_BRANCH:-unify-scheduler}
+  commit: ${MUEN_TOOLS_COMMIT:-62f1be721f0de0d6e86913e10d9632898dc3935d}
 
 multiPackage:
   liballoc:

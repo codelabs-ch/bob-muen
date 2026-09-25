@@ -23,6 +23,9 @@ repos:
       - id: codespell
         additional_dependencies:
           - tomli
+        args:
+          - --skip
+          - "classes/kernel-dev.yaml"
   - repo: https://github.com/shellcheck-py/shellcheck-py
     rev: v0.11.0.1
     hooks:

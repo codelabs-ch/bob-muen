@@ -29,8 +29,15 @@ buildSetup: |
   export HOSTLDFLAGS="-L${BOB_DEP_PATHS['libs::ncurses-dev']}/usr/lib"
 
 buildScript: |
-  cp -u "${BOB_DEP_PATHS[${LINUX_CUSTOM_CONFIG}]}/${LINUX_CONFIG:-kernel.config}" .config
-  make -C "$1" O=$PWD olddefconfig
+  make -C "$1" O=$PWD outputmakefile # Hardcode O= (KBUILD_OUTPUT) into ./Makefile
+
+  configs_dir=${BOB_DEP_PATHS[${LINUX_CUSTOM_CONFIG}]}
+  config=$configs_dir/${LINUX_CONFIG:-kernel.config}
+
+  # expand our defconfig to a full ./.config
+  "$1"/scripts/kconfig/merge_config.sh -r -s "$config"
+
+  make savedefconfig # writes ./defconfig
 
 multiPackage:
   "":

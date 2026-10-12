@@ -1,7 +1,7 @@
 inherit: [make]
 
 metaEnvironment:
-  PKG_VERSION: "6.1.82"
+  PKG_VERSION: "6.18.52"
 
 checkoutSCM:
   scm: git

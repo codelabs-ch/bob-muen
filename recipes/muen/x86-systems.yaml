@@ -1,8 +1,8 @@
 checkoutSCM:
   scm: git
   url: https://git.codelabs.ch/muen/x86/systems.git
-  branch: main
-  commit: d80f6f7711ac28867240c0a91ee7298360621c25
+  branch: mitigations
+  commit: e67d4c405c3c452a2069ccb7bc771b68276f16f5
 
 multiPackage:
   bootloader-cfg:

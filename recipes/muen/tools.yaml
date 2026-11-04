@@ -4,8 +4,8 @@ metaEnvironment:
 checkoutSCM:
   scm: git
   url: ${MUEN_TOOLS_URL:-https://git.codelabs.ch/muen/tools.git}
-  branch: ${MUEN_TOOLS_BRANCH:-main}
-  commit: ${MUEN_TOOLS_COMMIT:-6e43754aa9ccf66697a92fd4313ba68e332489cc}
+  branch: ${MUEN_TOOLS_BRANCH:-mitigations}
+  commit: ${MUEN_TOOLS_COMMIT:-434c5a1553d0616ae67099cb3ef0b00cecd83727}
 
 multiPackage:
   liballoc:

@@ -7,7 +7,7 @@ checkoutSCM:
   scm: git
   url: ${MUEN_X86_KNL_URL:-https://git.codelabs.ch/muen.git}
   branch: ${MUEN_X86_KNL_BRANCH:-main}
-  commit: ${MUEN_X86_KNL_COMMIT:-84242d9f0f163a2b9ab7716248ff48e279419fa6}
+  commit: ${MUEN_X86_KNL_COMMIT:-97f0e876b522504c099ee55ed1bd1395fa4ff2da}
 
 depends:
   - environment:

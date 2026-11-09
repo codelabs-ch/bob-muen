@@ -6,8 +6,8 @@ metaEnvironment:
 checkoutSCM:
   scm: git
   url: https://git.codelabs.ch/muen/components.git
-  branch: main
-  commit: 526a00cb3168c122044a05cec56c6731f34a26b6
+  branch: misc-minor
+  commit: 6b4eb454a09c570468a5987b20a67ef351f5943e
 
 environment:
   MUEN_COMMON_VARIANT: "component"

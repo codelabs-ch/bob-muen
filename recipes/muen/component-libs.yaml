@@ -6,8 +6,8 @@ metaEnvironment:
 checkoutSCM:
   scm: git
   url: https://git.codelabs.ch/muen/component/libs.git
-  branch: main
-  commit: d7badfd7dc3e9cb53b1301338af30587c30a07d0
+  branch: misc-minor
+  commit: 290b171d0b460dea29b4847e2c8349a62a041436
 
 multiPackage:
   muinitstub:

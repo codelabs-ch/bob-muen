@@ -6,8 +6,8 @@ metaEnvironment:
 checkoutSCM:
   scm: git
   url: https://git.codelabs.ch/muen/arm64/kernel.git
-  branch: main
-  commit: 51c7e9853524d6625c3df03da8c1a26839a9c03e
+  branch: misc-minor
+  commit: 0c96d9b55c6d67528b8e1f012a60207195459af6
 
 depends:
   - muen::common-debug-dev

@@ -3,9 +3,9 @@ metaEnvironment:
 
 checkoutSCM:
   scm: git
-  url: ${MUEN_TOOLS_URL:-https://git.codelabs.ch/muen/tools.git}
-  branch: ${MUEN_TOOLS_BRANCH:-misc-minor}
-  commit: ${MUEN_TOOLS_COMMIT:-a12fab6f3e5ad411803e30b215e14f4462be65ea}
+  url: https://git.codelabs.ch/muen/tools.git
+  branch: misc-minor
+  commit: a12fab6f3e5ad411803e30b215e14f4462be65ea
 
 multiPackage:
   liballoc:

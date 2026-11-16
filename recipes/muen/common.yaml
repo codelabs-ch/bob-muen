@@ -3,9 +3,9 @@ metaEnvironment:
 
 checkoutSCM:
   scm: git
-  url: ${MUEN_COMMON_URL:-https://git.codelabs.ch/muen/common.git}
-  branch: ${MUEN_COMMON_BRANCH:-misc-minor}
-  commit: ${MUEN_COMMON_COMMIT:-ce2dfc037cf3e628e068f858fd1596c88ab13b74}
+  url: https://git.codelabs.ch/muen/common.git
+  branch: misc-minor
+  commit: ce2dfc037cf3e628e068f858fd1596c88ab13b74
 
 multiPackage:
   gpr:

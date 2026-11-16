@@ -24,7 +24,9 @@ multiPackage:
     multiPackage:
       dev:
         provideDeps: ['*-dev']
-        packageScript: muenInstallPackageDev
+        packageScript: |
+          muenInstallPackageDev
+          muenDropGprLanguage usr/share/gpr/libmubase.gpr Asm
       tgt:
         provideDeps: ['*-tgt']
         packageScript: muenInstallPackageTgt

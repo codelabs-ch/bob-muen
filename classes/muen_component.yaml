@@ -68,6 +68,21 @@ packageScript: |
     gnatPackageDev "${@}"
   }
 
+  # $1 installed GPR file
+  # $2 language to drop from the Languages attribute (case-insensitive)
+  muenDropGprLanguage () {
+    local gpr=$1 lang=$2
+    local attr='for[[:space:]]+languages[[:space:]]+use[[:space:]]*\('
+    sed -i -z -E \
+      -e "s/(${attr}[^)]*)\"${lang}\"[[:space:]]*,[[:space:]]*/\1/I" \
+      -e "s/(${attr}[^)]*),[[:space:]]*\"${lang}\"/\1/I" \
+      "$gpr"
+    if grep -z -q -i -E "${attr}[^)]*\"${lang}\"" "$gpr"; then
+      echo "Failed to drop language ${lang} from ${gpr}" >&2
+      exit 1
+    fi
+  }
+
   __BUILD_DIR=$1
   muenInstallPackageTgt () {
     gnatPackageTgt "${@}"

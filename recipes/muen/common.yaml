@@ -61,9 +61,11 @@ multiPackage:
           "":
             buildScript: |
               muenBuild $1/${GPR_PATH}
-            multiPackage: &common_dev_tgt
+            multiPackage:
               dev:
-                packageScript: muenInstallPackageDev
+                packageScript: |
+                  muenInstallPackageDev
+                  muenDropGprLanguage usr/share/gpr/muen_common.gpr Asm
               tgt:
                 packageScript: muenInstallPackageTgt
           proof: *common_proof
@@ -84,7 +86,11 @@ multiPackage:
         buildVars: [MUEN_COMMON_VARIANT]
         buildScript: |
           muenBuild $1/muinterrupts/muinterrupts
-        multiPackage: *common_dev_tgt
+        multiPackage: &common_dev_tgt
+          dev:
+            packageScript: muenInstallPackageDev
+          tgt:
+            packageScript: muenInstallPackageTgt
 
       musinfo:
         buildVars: [MUEN_COMMON_VARIANT]

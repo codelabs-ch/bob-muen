@@ -7,7 +7,7 @@ checkoutSCM:
   scm: git
   url: https://git.codelabs.ch/muen/components.git
   branch: main
-  commit: 8b8fe571b949f8924378ff3cb0caad5aeeec738c
+  commit: 6d4649023672a764f42e924a6f4b7f72aeda1899
 
 environment:
   MUEN_COMMON_VARIANT: "component"

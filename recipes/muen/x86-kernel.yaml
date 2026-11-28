@@ -6,8 +6,8 @@ metaEnvironment:
 checkoutSCM:
   scm: git
   url: https://git.codelabs.ch/muen.git
-  branch: main
-  commit: 639adb02c0a1d9579acdc2fdbc480c8c9356e7eb
+  branch: vtd-queued-invalidation
+  commit: 4c3ad38a9b40b37e624d31bfe2b2edc90f7f116d
 
 depends:
   - environment:

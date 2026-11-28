@@ -4,8 +4,8 @@ metaEnvironment:
 checkoutSCM:
   scm: git
   url: https://git.codelabs.ch/muen/common.git
-  branch: misc-minor
-  commit: ce2dfc037cf3e628e068f858fd1596c88ab13b74
+  branch: vtd-queued-invalidation
+  commit: 7b8606f4cb7ea53d6f5a1bf49774d10739f6cefc
 
 multiPackage:
   gpr:

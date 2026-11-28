@@ -6,8 +6,8 @@ metaEnvironment:
 checkoutSCM:
   scm: git
   url: https://git.codelabs.ch/muen/components.git
-  branch: misc-minor
-  commit: 6b4eb454a09c570468a5987b20a67ef351f5943e
+  branch: vtd-queued-invalidation
+  commit: fc0b0b8374dc91d756004198256069f322ae6917
 
 environment:
   MUEN_COMMON_VARIANT: "component"

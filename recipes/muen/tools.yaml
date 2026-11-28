@@ -4,8 +4,8 @@ metaEnvironment:
 checkoutSCM:
   scm: git
   url: https://git.codelabs.ch/muen/tools.git
-  branch: misc-minor
-  commit: adcc5b2a80c200fc547eb6320edd1b2be5af641a
+  branch: vtd-queued-invalidation
+  commit: 32536a5f94ebc04438f9cae7423d335b281835a7
 
 multiPackage:
   liballoc:

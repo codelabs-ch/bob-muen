@@ -5,8 +5,8 @@ checkoutSCM:
   scm: git
   url: ${MUEN_COMMON_URL:-https://git.codelabs.ch/muen/common.git}
   url: https://git.codelabs.ch/muen/common.git
-  branch: misc-minor
-  commit: 605acfb9054b4a9722f57f8c1770224b400cc58c
+  branch: vtd-queued-invalidation
+  commit: 547f40ad6201890384c543d029befdd2930f07fa
 
 multiPackage:
   gpr:

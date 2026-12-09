@@ -4,8 +4,8 @@ metaEnvironment:
 checkoutSCM:
   scm: git
   url: https://git.codelabs.ch/muen/arm64/systems.git
-  branch: main
-  commit: f2e9ee66126cf9cc67f3d59a92a6d821141ffa87
+  branch: daniel-linux-6.18
+  commit: 594eb88581cbe9085b9b2c76bcf464bd9822b6a9
 
 multiPackage:
   common:

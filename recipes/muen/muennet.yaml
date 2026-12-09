@@ -8,8 +8,8 @@ metaEnvironment:
 checkoutSCM:
   scm: git
   url: https://git.codelabs.ch/muen/linux/muennet.git
-  commit: eee9aa0ec62df6ac9d933ba35b36fcba03cdbcd2
-  branch: main
+  commit: 39b5b755faefeec62be1ebdea573e99504950bd0
+  branch: daniel-linux-6.18
 
 buildTools: [target-toolchain]
 

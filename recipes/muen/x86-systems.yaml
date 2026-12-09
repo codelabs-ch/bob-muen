@@ -1,8 +1,8 @@
 checkoutSCM:
   scm: git
   url: https://git.codelabs.ch/muen/x86/systems.git
-  branch: main
-  commit: d80f6f7711ac28867240c0a91ee7298360621c25
+  branch: daniel-linux-6.18
+  commit: a6f5dbcc200a645c26dbda6077b4b8451d61c0b7
 
 multiPackage:
   bootloader-cfg:

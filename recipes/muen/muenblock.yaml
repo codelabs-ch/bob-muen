@@ -11,8 +11,8 @@ metaEnvironment:
 checkoutSCM:
   scm: git
   url: https://git.codelabs.ch/muen/linux/muenblock.git
-  branch: "${MUENBLOCK_BRANCH:-main}"
-  commit: "${MUENBLOCK_COMMIT:-8b5f4ce85fe7723615de1b4195dafac6eb14212d}"
+  branch: "${MUENBLOCK_BRANCH:-daniel-linux-6.18}"
+  commit: "${MUENBLOCK_COMMIT:-00fcbe8d4dfd2120974201700093c36b9456d57f}"
 
 depends:
   - name: muen::linux-modules_prepare

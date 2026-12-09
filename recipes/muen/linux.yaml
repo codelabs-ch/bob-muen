@@ -6,8 +6,8 @@ metaEnvironment:
 checkoutSCM:
   scm: git
   url: https://git.codelabs.ch/muen/linux.git
-  branch: linux-6.1.82-muen-unified
-  commit: ca468e79dc299d9d7594bebc37d6f9935ee19fb6
+  branch: daniel-linux-6.18-clean
+  commit: 5c8fc65efec8827f9c0d7d3519a33ed96e781652
   shallow: 50
 
 depends:

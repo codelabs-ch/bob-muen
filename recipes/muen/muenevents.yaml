@@ -10,8 +10,8 @@ metaEnvironment:
 checkoutSCM:
   scm: git
   url: https://git.codelabs.ch/muen/linux/muenevents.git
-  commit: ca3ab0e142fea44fa5edc71cc143d9f0a7b6de05
-  branch: main
+  commit: 4dff390d4b2ddb2c5894368eef9ee0000020e507
+  branch: daniel-linux-6.18
 
 depends:
   - name: muen::linux-modules_prepare

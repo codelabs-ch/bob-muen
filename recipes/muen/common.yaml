@@ -17,7 +17,7 @@ multiPackage:
 
   "":
     inherit: [muen_component]
-    buildVars: [ARCH, MUEN_BUILD_MODE]
+    buildVars: [ARCH, MUEN_BUILD_MODE, MUEN_COMMON_VARIANT, GPR_PATH]
     multiPackage:
       debug:
         depends:
@@ -26,10 +26,9 @@ multiPackage:
           - muen::common-crash_audit-dev
         privateEnvironment:
           GPR_PATH: "debug/common_debug"
-        buildVars: [MUEN_COMMON_VARIANT, GPR_PATH]
         multiPackage: &common_provides_lib
           "":
-            buildScript: |
+            buildScript: &common_build |
               muenBuild $1/${GPR_PATH}
             multiPackage:
               dev:
@@ -52,38 +51,20 @@ multiPackage:
           - muen::common-common-dev
         privateEnvironment:
           GPR_PATH: "crash_audit/crash_audit"
-        buildVars: [MUEN_COMMON_VARIANT, GPR_PATH]
         multiPackage: *common_provides_lib
-      common:
-        privateEnvironment:
-          GPR_PATH: "src/muen_common"
-        buildVars: [ARCH, GPR_PATH, MUEN_COMMON_VARIANT]
-        multiPackage:
-          "":
-            buildScript: |
-              muenBuild $1/${GPR_PATH}
-            multiPackage: &common_dev_tgt
-              dev:
-                packageScript: muenInstallPackageDev
-              tgt:
-                packageScript: muenInstallPackageTgt
-          proof: *common_proof
       strings:
         depends:
           - muen::common-common-dev
         privateEnvironment:
           GPR_PATH: "strings/common_strings"
-        buildVars: [GPR_PATH, MUEN_COMMON_VARIANT]
         multiPackage: *common_provides_lib
 
       muinterrupts:
         privateEnvironment:
           GPR_PATH: "muinterrupts/muinterrupts"
-        buildVars: [MUEN_COMMON_VARIANT, GPR_PATH]
         multiPackage: &common_lib
           "":
-            buildScript: |
-              muenBuild $1/${GPR_PATH}
+            buildScript: *common_build
             multiPackage:
               dev:
                 packageScript: muenInstallPackageDev
@@ -91,20 +72,27 @@ multiPackage:
                 packageScript: muenInstallPackageTgt
           proof: *common_proof
 
+      common:
+        privateEnvironment:
+          GPR_PATH: "src/muen_common"
+        multiPackage:
+          <<: *common_lib
+          proof:
+            <<: *common_proof
+            privateEnvironment:
+              GNATPROVE_ACCEPT_UNPROVED_VCS: "1"
+
       musinfo:
         privateEnvironment:
           GPR_PATH: "musinfo/musinfo"
-        buildVars: [MUEN_COMMON_VARIANT, GPR_PATH]
         multiPackage: *common_lib
 
       muschedinfo:
         privateEnvironment:
           GPR_PATH: "muschedinfo/muschedinfo"
-        buildVars: [MUEN_COMMON_VARIANT, GPR_PATH]
         multiPackage: *common_lib
 
       mutimedevents:
         privateEnvironment:
           GPR_PATH: "mutimedevents/mutimedevents"
-        buildVars: [MUEN_COMMON_VARIANT, GPR_PATH]
         multiPackage: *common_lib

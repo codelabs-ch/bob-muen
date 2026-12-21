@@ -38,11 +38,13 @@ multiPackage:
       tau0: "usr/bin"
   proof:
     inherit: [muen_proof]
+    privateEnvironment:
+      GNATPROVE_ACCEPT_UNPROVED_VCS: "1"
     buildSetup: |
       export GPR_FILE=$1/tau0_proof.gpr
       export OBJ_DIR=$(pwd)/obj/
       export EXEC_DIR=$(pwd)/bin/
       export GPR_TARGET="x86_64-linux-gnu"
-      export GNATPROVE_EXTRA_ARGS="--assumptions --no-loop-unrolling --function-sandboxing=off"
+      export GNATPROVE_EXTRA_ARGS+=" --assumptions --no-loop-unrolling --function-sandboxing=off"
     buildScript: |
       muenProof

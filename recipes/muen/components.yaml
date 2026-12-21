@@ -68,6 +68,8 @@ multiPackage:
               RTS: "muen::rts"
               COMPONENT_NAME: "storage_drv"
               GPR_PATH: "storage_drv/storage_drv"
+            privateEnvironment:
+              GNATPROVE_ACCEPT_UNPROVED_VCS: "1"
       nvme:
         environment:
           DRIVE_KIND: "NVME"
@@ -266,6 +268,8 @@ multiPackage:
               RTS: "muen::rts"
               COMPONENT_NAME: "example"
               GPR_PATH: "example/example"
+            privateEnvironment:
+              GNATPROVE_ACCEPT_UNPROVED_VCS: "1"
 
   idle:
     depends:

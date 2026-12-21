@@ -7,6 +7,7 @@ buildVars:
   - GNATPROVE_STEPS
   - GNATPROVE_TIMEOUT
   - GNATPROVE_FILES
+  - GNATPROVE_ACCEPT_UNPROVED_VCS
   - RTS
 buildVarsWeak: [GNATPROVE_MEMCACHED, GNATPROVE_MEMCACHED_SERVER]
 buildSetup: |
@@ -23,6 +24,19 @@ buildSetup: |
     echo "Main unit override: '${GNATPROVE_FILES}'"
     GNATPROVE_EXTRA_ARGS+=" ${GNATPROVE_FILES}"
   fi
+
+  # The dedicated variable is authoritative. Only explicit affirmative
+  # values accept unproved VCs. Pass the strict switch after
+  # GNATPROVE_EXTRA_ARGS so gnatprove options supplied by a component
+  # cannot disable it.
+  case "${GNATPROVE_ACCEPT_UNPROVED_VCS:-0}" in
+    1|[Tt][Rr][Uu][Ee]|[Yy][Ee][Ss]|[Oo][Nn])
+      GNATPROVE_STRICT_ARGS=""
+      ;;
+    *)
+      GNATPROVE_STRICT_ARGS="--checks-as-errors=on"
+      ;;
+  esac
 buildScript: |
   muenProof() {
     gnatprove -P ${GPR_FILE} \
@@ -40,7 +54,8 @@ buildScript: |
       --timeout=${GNATPROVE_TIMEOUT:-10} \
       --steps=${GNATPROVE_STEPS:-0} \
       --warnings=error \
-      ${GNATPROVE_EXTRA_ARGS:-} 2>&1 | tee gnatprove.log
+      ${GNATPROVE_EXTRA_ARGS:-} \
+      ${GNATPROVE_STRICT_ARGS:-} 2>&1 | tee gnatprove.log
   }
 packageScript: |
   cp $(find $1 -name gnatprove.out) .

@@ -54,9 +54,11 @@ multiPackage:
     packageScript: *common_pkg
   proof:
     inherit: [muen_proof]
+    privateEnvironment:
+      GNATPROVE_ACCEPT_UNPROVED_VCS: "1"
     buildSetup: |
       export BUILD_MODE=prove
       export GPR_FILE=$1/kernel.gpr
-      export GNATPROVE_EXTRA_ARGS="-XPREFIX=$(pwd)"
+      export GNATPROVE_EXTRA_ARGS+=" -XPREFIX=$(pwd)"
     buildScript: |
       muenProof

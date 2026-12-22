@@ -6,8 +6,8 @@ metaEnvironment:
 checkoutSCM:
   scm: git
   url: ${MUEN_X86_KNL_URL:-https://git.codelabs.ch/muen.git}
-  branch: ${MUEN_X86_KNL_BRANCH:-main}
-  commit: ${MUEN_X86_KNL_COMMIT:-97f0e876b522504c099ee55ed1bd1395fa4ff2da}
+  branch: ${MUEN_X86_KNL_BRANCH:-misc-minor}
+  commit: ${MUEN_X86_KNL_COMMIT:-bc46e16fffa076f15fbdc46d8baf6e1f138900d2}
 
 depends:
   - environment:

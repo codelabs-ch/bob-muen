@@ -1,4 +1,4 @@
-inherit: [muen_component]
+inherit: [muen_component, python3]
 
 metaEnvironment:
   PKG_LICENSE: "GPL-3.0-or-later"
@@ -6,8 +6,8 @@ metaEnvironment:
 checkoutSCM:
   scm: git
   url: ${MUEN_X86_KNL_URL:-https://git.codelabs.ch/muen.git}
-  branch: ${MUEN_X86_KNL_BRANCH:-main}
-  commit: ${MUEN_X86_KNL_COMMIT:-84242d9f0f163a2b9ab7716248ff48e279419fa6}
+  branch: ${MUEN_X86_KNL_BRANCH:-rh-genld}
+  commit: ${MUEN_X86_KNL_COMMIT:-ade7c277c4696f9bb250f120433c7a70eeedde4d}
 
 depends:
   - environment:
@@ -28,7 +28,7 @@ depends:
   - muen::components-tau0
 buildVars: [MUEN_BUILD_MODE]
 buildSetup: |
-  export linker_script=$1/kernel/kernel.ld
+  export linker_script=$(pwd)/kernel.ld
   export POLICY_SRC_DIR=${BOB_DEP_PATHS[muen::x86-systems-policy]}
   export VERSION_DIR=$(pwd)/_version
   mkdir -p $(pwd)/_version
@@ -40,6 +40,9 @@ buildSetup: |
        "$(git -C $1 describe --always --dirty="-UNCLEAN")";
   end SK.Version;
   EOF
+
+  cat "${POLICY_SRC_DIR}/kernel-addresses.ld" \
+      "$1/kernel/kernel.ld.in" >> kernel.ld
 
 multiPackage:
   "":
